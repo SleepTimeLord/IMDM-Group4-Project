@@ -3,14 +3,9 @@ using UnityEngine.Rendering;
 
 public class TeleportationItem : MonoBehaviour
 {
+
     [SerializeField]
-    AIOManager manager;
-    [SerializeField]
-    GameObject connectedScene;
-    [SerializeField]
-    VolumeProfile vp;
-    [SerializeField]
-    Material skybox;
+    Scene connectedScene;
     private Vector3 ogPos;
     private Quaternion ogRot;
 
@@ -26,7 +21,7 @@ public class TeleportationItem : MonoBehaviour
     /// </summary>
     public void OnPickup()
     {
-        manager.Pickup(connectedScene, this.gameObject, vp, skybox);
+        AIOManager.Instance.Pickup(connectedScene, this.gameObject, connectedScene.vp, connectedScene.skybox);
     }
 
     /// <summary>
@@ -34,6 +29,6 @@ public class TeleportationItem : MonoBehaviour
     /// </summary>
     public void OnDrop()
     {
-        manager.Drop(this.gameObject, ogPos, ogRot);
+        AIOManager.Instance.Drop(this.gameObject, ogPos, ogRot);
     }
 }

@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Anchor
   - Interactable
+  - Traversables
   layers:
   - Default
   - TransparentFX

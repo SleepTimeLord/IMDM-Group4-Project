@@ -1,23 +1,18 @@
 using UnityEngine;
 using UnityEngine.Rendering;
-using UnityEngine.Rendering.LookDev;
 
 public class AIOManager : MonoBehaviour {
+	public static AIOManager Instance { get; private set; }
 	public Camera camera;
 	public Volume globalVolume;
 	public GameObject[] itemList;
 	[Header("Main Scene")]
-	public GameObject mainScene;
-	public VolumeProfile mainVp;
-	public Material mainSkybox;
+	public Scene mainScene;
 
 	[SerializeField]
-	private GameObject currentScene;
+	private Scene currentScene;
 
 	private int changeFOV = 0;
-	private float r;
-	private float g;
-	private float b;
 	private float fov;
 
 	// 0 = nothing held
@@ -26,21 +21,29 @@ public class AIOManager : MonoBehaviour {
 	// 3 = whatever
 	//public static int currentlyHeld = 0;
 
+    private void Awake() 
+    {
+        if (Instance != null && Instance != this) 
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+    }
+
 	void Start() {
 		itemList = GameObject.FindGameObjectsWithTag("Interactable");
 		currentScene = mainScene;
 
 		fov = camera.fieldOfView;
-		r = camera.GetComponent<Color>().r;
-		g = camera.GetComponent<Color>().g;
-		b = camera.GetComponent<Color>().b;
 	}
 
 	/// <summary>
 	/// basically change to this specific items scene and do whatever is done when pickup item
 	/// makes it so we can just change this one script and I dont have to keep copy and pasting
+	/// this is called in the transferable item XRGrabInteractable
 	/// </summary>
-	public void Pickup(GameObject scene, GameObject itemGrabbing, VolumeProfile vp, Material skybox)
+	public void Pickup(Scene scene, GameObject itemGrabbing, VolumeProfile vp, Material skybox)
 	{
 		// hides the rest of the items except for the chosen item
 		foreach(GameObject item in itemList)
@@ -54,6 +57,25 @@ public class AIOManager : MonoBehaviour {
 	}
 
 	/// <summary>
+	/// make it soe that its not a parent of anything so when you drop
+	/// the teleportation item the tranferable item doesnt disappear as well
+	/// this is called in the transferable item XRGrabInteractable
+	/// </summary>
+	/// <param name="itemGrabbing"></param>
+	public void PickupTranferableItem(GameObject itemGrabbing)
+	{
+
+		itemGrabbing.transform.SetParent(null);
+	}
+
+	public void DropTranferableItem(GameObject itemGrabbing)
+	{
+		// set the transferable item that you are dropping to the curr scenes
+		// list of objects so it can diappear with that scene
+		itemGrabbing.transform.SetParent(currentScene.sceneItemsContainer.transform);
+	}
+
+	/// <summary>
 	/// when drop item go back to the main scene and do whatever. Gets called in 
 	/// TeleportationItem.cs 
 	/// </summary>
@@ -64,7 +86,7 @@ public class AIOManager : MonoBehaviour {
 		itemDropping.transform.localRotation = ogRot;
 
 		// change scene to mainscene 
-		SceneTransition(mainVp, mainScene, mainSkybox);
+		SceneTransition(mainScene.vp, mainScene, mainScene.skybox);
 
 		// set active every item
 		foreach(GameObject item in itemList)
@@ -77,14 +99,14 @@ public class AIOManager : MonoBehaviour {
 	/// <summary>
 	/// transition to chosen scene
 	/// </summary>
-	private void SceneTransition(VolumeProfile vp, GameObject newScene, Material skybox)
+	private void SceneTransition(VolumeProfile vp, Scene newScene, Material skybox)
 	{
 		// transition animation or something
 		TimeTravelTransition();
 
 		// change cur scene to newScene
-		newScene.SetActive(true);
-		currentScene.SetActive(false);
+		newScene.EnableScene();
+		currentScene.DisableScene();
 		currentScene = newScene;
 
 		// change vp for scene
