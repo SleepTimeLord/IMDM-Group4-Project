@@ -2245,7 +2245,7 @@ MonoBehaviour:
   itemsInScene: []
   sceneItemsContainer: {fileID: 831932439}
   sceneGO: {fileID: 294756864}
-  vp: {fileID: 11400000, guid: 63a7ea5c1d649f74f9754569bbdaac16, type: 2}
+  vp: {fileID: 11400000, guid: bee7e423f9ef2394091cde5d48f66c48, type: 2}
   skybox: {fileID: 2100000, guid: 72deae4d18418f94688abef8e8483df0, type: 2}
 --- !u!1 &319413792
 GameObject:
@@ -4526,7 +4526,7 @@ MonoBehaviour:
   itemsInScene: []
   sceneItemsContainer: {fileID: 686433831}
   sceneGO: {fileID: 574093114}
-  vp: {fileID: 11400000, guid: bee7e423f9ef2394091cde5d48f66c48, type: 2}
+  vp: {fileID: 11400000, guid: 12bd4b8ecc486d84b9e059255860c49b, type: 2}
   skybox: {fileID: 2100000, guid: c52c5d7968fa6c9499b0b5752f899bfb, type: 2}
 --- !u!43 &594938022
 Mesh:
@@ -5972,7 +5972,7 @@ MonoBehaviour:
   itemsInScene: []
   sceneItemsContainer: {fileID: 125289603}
   sceneGO: {fileID: 798272069}
-  vp: {fileID: 11400000, guid: 7813b3949cffa494f831fafb24462a19, type: 2}
+  vp: {fileID: 11400000, guid: 239be1c98b4b0974a81fcafb287f67e7, type: 2}
   skybox: {fileID: 2100000, guid: f531e09e2ad2fb440b4eed7605863143, type: 2}
 --- !u!1001 &799703576
 PrefabInstance:
@@ -10134,7 +10134,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1548251156
 Transform:
   m_ObjectHideFlags: 0
@@ -10166,7 +10166,7 @@ MonoBehaviour:
   priority: 0
   blendDistance: 0
   weight: 1
-  sharedProfile: {fileID: 11400000, guid: 12bd4b8ecc486d84b9e059255860c49b, type: 2}
+  sharedProfile: {fileID: 11400000, guid: b6d8050cecbe75e4c8b3445d5ccd33ff, type: 2}
 --- !u!43 &1572822478
 Mesh:
   m_ObjectHideFlags: 0
