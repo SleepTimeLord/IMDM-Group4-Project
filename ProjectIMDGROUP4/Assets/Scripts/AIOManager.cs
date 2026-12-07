@@ -9,8 +9,7 @@ public class AIOManager : MonoBehaviour {
 	[Header("Main Scene")]
 	public Scene mainScene;
 
-	[SerializeField]
-	private Scene currentScene;
+	public Scene currentScene;
 
 	private int changeFOV = 0;
 	private float fov;
@@ -104,10 +103,12 @@ public class AIOManager : MonoBehaviour {
 		// transition animation or something
 		TimeTravelTransition();
 
+		Scene oldScene = currentScene;
 		// change cur scene to newScene
-		newScene.EnableScene();
-		currentScene.DisableScene();
 		currentScene = newScene;
+		currentScene.EnableScene();
+		oldScene.DisableScene();
+		
 
 		// change vp for scene
 		globalVolume.sharedProfile = vp;
