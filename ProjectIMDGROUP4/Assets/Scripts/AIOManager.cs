@@ -10,6 +10,7 @@ public class AIOManager : MonoBehaviour {
 	public Scene mainScene;
 
 	public Scene currentScene;
+	public AudioSource ambiencePlayer;
 
 	private int changeFOV = 0;
 	private float fov;
@@ -42,8 +43,10 @@ public class AIOManager : MonoBehaviour {
 	/// makes it so we can just change this one script and I dont have to keep copy and pasting
 	/// this is called in the transferable item XRGrabInteractable
 	/// </summary>
-	public void Pickup(Scene scene, GameObject itemGrabbing, VolumeProfile vp, Material skybox)
+	public void Pickup(Scene scene, GameObject itemGrabbing, VolumeProfile vp, Material skybox, AudioClip audio)
 	{
+		// trigger audio reset
+		AudioPlayer.Instance.ResetTimer();
 		// hides the rest of the items except for the chosen item
 		foreach(GameObject item in itemList)
 		{
@@ -52,7 +55,7 @@ public class AIOManager : MonoBehaviour {
 		}
 
 		// change to scene connected to the item player is grabbing
-		SceneTransition(vp, scene, skybox);
+		SceneTransition(vp, scene, skybox, audio);
 	}
 
 	/// <summary>
@@ -85,7 +88,7 @@ public class AIOManager : MonoBehaviour {
 		itemDropping.transform.localRotation = ogRot;
 
 		// change scene to mainscene 
-		SceneTransition(mainScene.vp, mainScene, mainScene.skybox);
+		SceneTransition(mainScene.vp, mainScene, mainScene.skybox, mainScene.ambience);
 
 		// set active every item
 		foreach(GameObject item in itemList)
@@ -98,10 +101,13 @@ public class AIOManager : MonoBehaviour {
 	/// <summary>
 	/// transition to chosen scene
 	/// </summary>
-	private void SceneTransition(VolumeProfile vp, Scene newScene, Material skybox)
+	private void SceneTransition(VolumeProfile vp, Scene newScene, Material skybox, AudioClip ambience)
 	{
 		// transition animation or something
 		TimeTravelTransition();
+
+		// stop any audio from audioplayer
+		AudioPlayer.Instance.StopSound();
 
 		Scene oldScene = currentScene;
 		// change cur scene to newScene
@@ -115,6 +121,10 @@ public class AIOManager : MonoBehaviour {
 
 		// change skybox of the camera if there is a skybox
 		RenderSettings.skybox = skybox;
+
+		// change the ambience 
+        ambiencePlayer.clip = ambience;
+        ambiencePlayer.Play();
 	}
 
 	/// <summary>

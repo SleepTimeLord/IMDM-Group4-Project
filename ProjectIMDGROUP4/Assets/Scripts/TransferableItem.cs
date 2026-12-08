@@ -24,6 +24,14 @@ public class TransferableItem : MonoBehaviour
         }
     }
 
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Container"))
+        {
+            GameManager.Instance.ObtainItem(this.gameObject);
+        }
+    }
+
     /// <summary>
     /// whenever enabled resets to original transform if in its home scene
     /// </summary>

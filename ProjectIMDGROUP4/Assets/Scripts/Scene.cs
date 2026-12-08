@@ -8,6 +8,7 @@ public class Scene : MonoBehaviour
     public GameObject sceneGO;
     public VolumeProfile vp;
     public Material skybox;
+    public AudioClip ambience;
 
     public void EnableScene()
     {

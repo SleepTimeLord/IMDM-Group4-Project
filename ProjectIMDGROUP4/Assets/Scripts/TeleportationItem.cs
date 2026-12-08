@@ -21,7 +21,7 @@ public class TeleportationItem : MonoBehaviour
     /// </summary>
     public void OnPickup()
     {
-        AIOManager.Instance.Pickup(connectedScene, this.gameObject, connectedScene.vp, connectedScene.skybox);
+        AIOManager.Instance.Pickup(connectedScene, this.gameObject, connectedScene.vp, connectedScene.skybox, connectedScene.ambience);
     }
 
     /// <summary>
