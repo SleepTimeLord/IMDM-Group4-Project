@@ -49,6 +49,7 @@ public class GameManager : MonoBehaviour
         {
             Debug.Log("That is not an item");
         }
+        AudioPlayer.Instance.ResetTimer();
         GameFinished();
     }
 

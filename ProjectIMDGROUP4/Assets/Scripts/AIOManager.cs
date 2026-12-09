@@ -45,8 +45,6 @@ public class AIOManager : MonoBehaviour {
 	/// </summary>
 	public void Pickup(Scene scene, GameObject itemGrabbing, VolumeProfile vp, Material skybox, AudioClip audio)
 	{
-		// trigger audio reset
-		AudioPlayer.Instance.ResetTimer();
 		// hides the rest of the items except for the chosen item
 		foreach(GameObject item in itemList)
 		{
@@ -103,6 +101,9 @@ public class AIOManager : MonoBehaviour {
 	/// </summary>
 	private void SceneTransition(VolumeProfile vp, Scene newScene, Material skybox, AudioClip ambience)
 	{
+		// trigger audio reset
+		AudioPlayer.Instance.ResetTimer();
+
 		// transition animation or something
 		TimeTravelTransition();
 
@@ -125,6 +126,7 @@ public class AIOManager : MonoBehaviour {
 		// change the ambience 
         ambiencePlayer.clip = ambience;
         ambiencePlayer.Play();
+		ambiencePlayer.volume = Mathf.Clamp01(newScene.volume);
 	}
 
 	/// <summary>

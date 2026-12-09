@@ -9,6 +9,7 @@ public class Scene : MonoBehaviour
     public VolumeProfile vp;
     public Material skybox;
     public AudioClip ambience;
+    public float volume;
 
     public void EnableScene()
     {

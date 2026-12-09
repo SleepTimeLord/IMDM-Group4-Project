@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: b0e33d1a0a1d614418bc5bee1824932f
+timeCreated: 1468360852
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 66364
+  packageName: Swedish Viking Sword
+  packageVersion: 2.0
+  assetPath: Assets/CorcraStudio/SwedishVikingSword/Materials/handle.mat
+  uploadId: 302608
