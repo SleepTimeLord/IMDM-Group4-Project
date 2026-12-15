@@ -8,6 +8,8 @@ TagManager:
   - Interactable
   - Traversables
   - Container
+  - exit
+  - design cam
   layers:
   - Default
   - TransparentFX

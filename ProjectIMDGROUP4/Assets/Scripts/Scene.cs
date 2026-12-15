@@ -10,6 +10,8 @@ public class Scene : MonoBehaviour
     public Material skybox;
     public AudioClip ambience;
     public float volume;
+    public bool doesTeleport;
+    public Vector3 teleportPos;
 
     public void EnableScene()
     {

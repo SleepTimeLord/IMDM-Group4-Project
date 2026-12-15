@@ -11,6 +11,8 @@ public class AIOManager : MonoBehaviour {
 
 	public Scene currentScene;
 	public AudioSource ambiencePlayer;
+	public GameObject player;
+	public Vector3 posBeforeTp;
 
 	private int changeFOV = 0;
 	private float fov;
@@ -51,6 +53,7 @@ public class AIOManager : MonoBehaviour {
 			if (item == itemGrabbing) continue;
 			item.SetActive(false);
 		}
+		posBeforeTp = player.transform.position;
 
 		// change to scene connected to the item player is grabbing
 		SceneTransition(vp, scene, skybox, audio);
@@ -87,6 +90,7 @@ public class AIOManager : MonoBehaviour {
 
 		// change scene to mainscene 
 		SceneTransition(mainScene.vp, mainScene, mainScene.skybox, mainScene.ambience);
+		player.transform.position = posBeforeTp;
 
 		// set active every item
 		foreach(GameObject item in itemList)
@@ -116,6 +120,10 @@ public class AIOManager : MonoBehaviour {
 		currentScene.EnableScene();
 		oldScene.DisableScene();
 		
+		if (currentScene.doesTeleport)
+		{
+			player.transform.position = currentScene.teleportPos;
+		}
 
 		// change vp for scene
 		globalVolume.sharedProfile = vp;

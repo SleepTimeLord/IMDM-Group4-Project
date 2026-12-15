@@ -9,6 +9,7 @@ public class GameManager : MonoBehaviour
     public bool firstItem = false;
     public bool secondItem = false;
     public bool thirdItem = false;
+    public Animator doorAnimator;
 
     public AudioClip[] scientistIntro;
     public AudioClip[] finishedGame;
@@ -58,11 +59,8 @@ public class GameManager : MonoBehaviour
         if (firstItem && secondItem && thirdItem)
         {
             AudioPlayer.Instance.PlaySound(finishedGame);
-            Debug.Log("you finished the gj man");
-        }
-        else
-        {
-            Debug.Log("you are not finished");
+            // open door
+            doorAnimator.SetBool("isOpen", true);
         }
     }
 }
